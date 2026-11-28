@@ -462,3 +462,5 @@ body {
 }
 .social--ig small { color: var(--text); opacity: 0.8; font-weight: 600; font-size: 14px; }
 .social--skool svg { color: var(--accent); }
+
+.webinar-section + .apps-section { padding-top: 48px; }
