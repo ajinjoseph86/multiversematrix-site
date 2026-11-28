@@ -443,3 +443,6 @@ body {
   .webinar-card { grid-template-columns: 1fr; gap: 16px; padding: 20px 18px; }
   .webinar-card h2 { font-size: 21px; }
 }
+
+/* Small community card section above the apps. */
+.community-section { padding: 48px 0 40px; }
