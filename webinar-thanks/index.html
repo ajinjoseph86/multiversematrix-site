@@ -41,6 +41,8 @@
       padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--border);
       color: var(--text-dim); font-size: 14px; line-height: 1.5;
     }
+    .thanks-ids { text-align: center; color: var(--text-dim); font-size: 13px; margin: 8px 0 14px; }
+    .thanks-ids b { color: var(--text); }
     .thanks-tip { color: var(--text-dim); font-size: 13px; line-height: 1.6; margin: 22px 0 0; }
     .thanks-tip a { color: var(--accent); }
     .thanks-home { display: inline-block; margin-top: 28px; color: var(--text-dim); font-size: 14px; }
@@ -68,7 +70,7 @@
         </div>
 
         <!-- ZOOM LINK: put the real Zoom link in data-zoom below. While it's empty, the page says the link will be emailed. -->
-        <div id="zoom-box" data-zoom=""></div>
+        <div id="zoom-box" data-zoom="https://zoom.us/j/7849099009?pwd=iXavY1NZNzUL1BqOU2caOp2Gl2axT9.1"></div>
 
         <!-- WHATSAPP GROUP: put the group invite link in data-group below. While it is empty, no button shows. -->
         <div id="group-box" data-group=""></div>
@@ -91,6 +93,7 @@
       if (zoom) {
         box.innerHTML = '<a class="thanks-btn thanks-btn--zoom" target="_blank" rel="noopener">Join on Zoom &#8594;</a>';
         box.firstChild.href = zoom;
+        box.insertAdjacentHTML('beforeend', '<p class="thanks-ids">Meeting ID <b>784 909 9009</b> &middot; Passcode <b>112655</b></p>');
       } else {
         box.innerHTML = '<p class="thanks-pending">&#128231; Your Zoom link will be emailed to you before the webinar, to the email address you used with PayPal.</p>';
       }

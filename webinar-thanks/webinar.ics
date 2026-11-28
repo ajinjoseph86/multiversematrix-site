@@ -9,8 +9,8 @@ DTSTAMP:20261128T000000Z
 DTSTART:20261207T100000Z
 DTEND:20261207T110000Z
 SUMMARY:Social Media Content Creation with AI - Webinar
-DESCRIPTION:Live webinar by Ajin Joseph (Multiversematrix). Your Zoom link: see multiversematrix.net/webinar-thanks or your email.
-LOCATION:Zoom
+DESCRIPTION:Live webinar by Ajin Joseph (Multiversematrix).\nJoin on Zoom: https://zoom.us/j/7849099009?pwd=iXavY1NZNzUL1BqOU2caOp2Gl2axT9.1\nMeeting ID: 784 909 9009 / Passcode: 112655
+LOCATION:https://zoom.us/j/7849099009?pwd=iXavY1NZNzUL1BqOU2caOp2Gl2axT9.1
 URL:https://multiversematrix.net/webinar-thanks/
 BEGIN:VALARM
 TRIGGER:-PT30M
