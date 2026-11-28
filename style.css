@@ -487,3 +487,13 @@ body {
   .wb-buy { grid-template-columns: 1fr; }
   .wb-btn--group { order: -1; }
 }
+.wb-buy-label { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--text); text-align: center; }
+.wb-btn { padding: 9px 12px 11px; line-height: 1.15; font-size: 17px; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6); }
+.wb-btn small { display: block; font-size: 12px; font-weight: 700; opacity: 0.85; margin-bottom: 2px; }
+.wb-btn--group { animation: wb-pulse 2.4s ease-in-out infinite; }
+@keyframes wb-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(199, 241, 58, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(199, 241, 58, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .wb-btn--group { animation: none; } }
+.wb-btn:not(.wb-btn--group) { border: 2px solid var(--accent); }
