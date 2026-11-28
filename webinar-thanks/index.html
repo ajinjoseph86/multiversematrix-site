@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're booked · Multiversematrix</title>
+  <!-- Only for people who have paid: keep it out of search engines. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .thanks { max-width: 620px; margin: 0 auto; padding: 56px 0 24px; text-align: center; }
+    .thanks-tick {
+      width: 72px; height: 72px; margin: 0 auto 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent); color: var(--bg); font-size: 38px; font-weight: 800;
+    }
+    .thanks h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 10px; }
+    .thanks-lead { color: var(--text-dim); font-size: 16px; line-height: 1.5; margin: 0 0 28px; }
+    .thanks-card {
+      text-align: left; padding: 24px 26px; border: 2px solid var(--accent); border-radius: 20px;
+      background: linear-gradient(160deg, var(--panel) 0%, var(--panel-2) 100%);
+    }
+    .thanks-card h2 { font-size: 20px; line-height: 1.3; margin: 0 0 4px; }
+    .thanks-card h2 em { font-style: normal; color: #1ec4ac; }
+    .thanks-for { color: #ffc34d; font-weight: 700; font-size: 14px; margin: 0 0 18px; }
+    .thanks-facts { display: flex; flex-wrap: wrap; gap: 0; margin-bottom: 22px; }
+    .thanks-facts div { padding: 0 18px; }
+    .thanks-facts div:first-child { padding-left: 0; }
+    .thanks-facts div + div { border-left: 1px solid var(--border); }
+    .thanks-facts small { display: block; color: var(--text-dim); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 2px; }
+    .thanks-facts b { font-size: 15px; white-space: nowrap; }
+    .thanks-btn {
+      display: block; text-align: center; text-decoration: none; font-weight: 800; font-size: 16px;
+      padding: 14px 20px; border-radius: 999px; margin-top: 10px;
+    }
+    .thanks-btn--zoom { background: var(--accent); color: var(--bg); }
+    .thanks-btn--wa { background: #25d366; color: #0b1a10; }
+    .thanks-btn--cal { border: 1px solid var(--border); color: var(--text); background: var(--panel); font-weight: 600; font-size: 15px; }
+    .thanks-cals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .thanks-pending {
+      padding: 14px 16px; border-radius: 14px; border: 1px dashed var(--border);
+      color: var(--text-dim); font-size: 14px; line-height: 1.5;
+    }
+    .thanks-tip { color: var(--text-dim); font-size: 13px; line-height: 1.6; margin: 22px 0 0; }
+    .thanks-tip a { color: var(--accent); }
+    .thanks-home { display: inline-block; margin-top: 28px; color: var(--text-dim); font-size: 14px; }
+    @media (max-width: 480px) {
+      .thanks-card { padding: 20px 16px; }
+      .thanks-facts div { padding: 0 12px; }
+      .thanks-cals { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="thanks">
+      <div class="thanks-tick" aria-hidden="true">&#10003;</div>
+      <h1>You&rsquo;re booked!</h1>
+      <p class="thanks-lead">Thank you for your payment. Here&rsquo;s everything you need to join the live webinar. <b>Save this page</b> or add it to your calendar now.</p>
+
+      <div class="thanks-card">
+        <h2>Social Media Content Creation with <em>AI</em></h2>
+        <p class="thanks-for">for Financial Advisors &middot; 60-minute live webinar</p>
+        <div class="thanks-facts">
+          <div><small>Date</small><b>Mon, 7 Dec 2026</b></div>
+          <div><small>Time</small><b>6:00 PM SGT</b></div>
+          <div><small>Where</small><b>Zoom</b></div>
+        </div>
+
+        <!-- ZOOM LINK: put the real Zoom link in data-zoom below. While it's empty, the page says the link will be emailed. -->
+        <div id="zoom-box" data-zoom=""></div>
+
+        <!-- WHATSAPP GROUP: put the group invite link in data-group below. While it is empty, no button shows. -->
+        <div id="group-box" data-group=""></div>
+
+        <div class="thanks-cals">
+          <a class="thanks-btn thanks-btn--cal" id="gcal" target="_blank" rel="noopener">+ Google Calendar</a>
+          <a class="thanks-btn thanks-btn--cal" href="webinar.ics" download>+ Apple / Outlook</a>
+        </div>
+      </div>
+
+      <p class="thanks-tip">Please join 5 minutes early. Any questions? <a href="https://wa.me/6566971401" target="_blank" rel="noopener">Message me on WhatsApp</a>.</p>
+      <a class="thanks-home" href="/">&larr; Back to Multiversematrix</a>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('zoom-box');
+      var zoom = box.getAttribute('data-zoom');
+      if (zoom) {
+        box.innerHTML = '<a class="thanks-btn thanks-btn--zoom" target="_blank" rel="noopener">Join on Zoom &#8594;</a>';
+        box.firstChild.href = zoom;
+      } else {
+        box.innerHTML = '<p class="thanks-pending">&#128231; Your Zoom link will be emailed to you before the webinar, to the email address you used with PayPal.</p>';
+      }
+      var group = document.getElementById('group-box').getAttribute('data-group');
+      if (group) {
+        var g = document.getElementById('group-box');
+        g.innerHTML = '<a class="thanks-btn thanks-btn--wa" target="_blank" rel="noopener">Join the WhatsApp group &#8594;</a>';
+        g.firstChild.href = group;
+      }
+      // 6:00 PM Singapore time = 10:00 UTC; 60 minutes.
+      var details = 'Live webinar by Ajin Joseph (Multiversematrix).' + (zoom ? '\nJoin on Zoom: ' + zoom : '\nThe Zoom link will be emailed to you.');
+      document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        '&text=' + encodeURIComponent('Social Media Content Creation with AI - Webinar') +
+        '&dates=20261207T100000Z/20261207T110000Z' +
+        '&details=' + encodeURIComponent(details) +
+        '&location=' + encodeURIComponent(zoom || 'Zoom');
+    })();
+  </script>
+</body>
+</html>

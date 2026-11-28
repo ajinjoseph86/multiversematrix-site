@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Multiversematrix//Webinar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:webinar-20261207@multiversematrix.net
+DTSTAMP:20261128T000000Z
+DTSTART:20261207T100000Z
+DTEND:20261207T110000Z
+SUMMARY:Social Media Content Creation with AI - Webinar
+DESCRIPTION:Live webinar by Ajin Joseph (Multiversematrix). Your Zoom link: see multiversematrix.net/webinar-thanks or your email.
+LOCATION:Zoom
+URL:https://multiversematrix.net/webinar-thanks/
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Webinar starts in 30 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
