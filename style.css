@@ -407,3 +407,32 @@ body {
   font-size: 13px;
   margin-top: 72px;
 }
+
+/* The webinar is the headline item on the page. */
+.webinar-section { padding: 40px 0 8px; }
+.webinar-card {
+  border: 2px solid var(--accent);
+  border-radius: 24px;
+  padding: 40px 44px;
+  gap: 32px;
+  box-shadow: 0 0 0 1px rgba(199, 241, 58, 0.15), 0 24px 70px -20px rgba(199, 241, 58, 0.35);
+}
+.webinar-date { width: 104px; padding: 12px 0; border-radius: 18px; }
+.webinar-date span { font-size: 13px; }
+.webinar-date b { font-size: 46px; }
+.webinar-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.webinar-card h2 { font-size: clamp(24px, 3.2vw, 34px); margin-bottom: 10px; }
+.webinar-meta { font-size: 16px; }
+.webinar-cta { font-size: 17px; padding: 15px 28px; }
+@media (max-width: 640px) {
+  .webinar-card { padding: 24px 20px; gap: 18px; }
+  .webinar-date { width: 76px; }
+  .webinar-date b { font-size: 32px; }
+}
